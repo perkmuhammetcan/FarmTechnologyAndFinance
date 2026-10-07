@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2a1a">
+<meta name="color-scheme" content="light dark">
+<title>Farm Technology And Finance | Hasat 2026</title>
+<link rel="stylesheet" href="./Css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap">
+
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home" aria-label="Farm ana sayfa"><svg viewBox="0 0 32 32" fill="none"><path d="M16 29V12" stroke="#c99a2e" stroke-width="2.4" stroke-linecap="round"/><path d="M16 14c-6 0-8-5-8-9 6 0 8 4 8 9Zm0 6c6 0 8-5 8-9-6 0-8 4-8 9Zm0 6c-5 0-6-4-6-7 5 0 6 3 6 7Z" fill="#5fae7a"/></svg>Farm</a>
+<button id="burger" aria-label="Menüyü aç">☰</button>
+<nav id="nav">
+<a href="#home" data-p="home" class="on">Ana Sayfa</a>
+<a href="#hakkimizda" data-p="hakkimizda">Hakkımızda</a>
+<div class="has"><button class="dd" aria-haspopup="true">Blog ▾</button>
+<div class="menu"><a href="#destekler" data-p="destekler">Aday Çiftçilere Devleti'miz Tarafından Verilen Destekler</a><a href="#ihracat" data-p="ihracat">En Çok İhracatını Yaptığımız Ürünler</a><a href="#gozetim" data-p="gozetim">Devlet Gözetiminde Yetiştirilen Bitkiler</a><a href="#dekar" data-p="dekar">Dekar Başına Devlet Destekleri (2021–2026)</a></div></div>
+<a href="#iletisim" data-p="iletisim">İletişim</a>
+</nav></div></header>
+
+<main id="home-view">
+<section class="hero">
+<div class="field"></div>
+<div>
+<h1 class="q" id="quote" aria-label="Köylü milletin efendisidir."></h1>
+<div class="who">Gazi Mustafa Kemal Atatürk</div>
+<div class="rule"></div>
+<div class="brand">FARM TECHNOLOGY AND FINANCE<small>Hasat 2026 · İstanbul Teknokent</small></div>
+<a class="down" href="#harita">Türkiye'nin üretim haritasını keşfet</a>
+</div>
+</section>
+
+<section class="map" id="harita">
+<h2>Türkiye'nin tarımsal üretim haritası</h2>
+<p class="lead">Haritada bir ile tıklayın; ilin öne çıkan ürünlerini ve bağlı olduğu bölgenin bitkisel ve hayvansal üretimini görün. Bölge adlarına tıklayarak tüm bölgeyi de vurgulayabilirsiniz.</p>
+<div class="grid">
+<div><div class="stage"><svg id="tr" viewBox="-6 -4 1016 438" role="img" aria-label="Türkiye il haritası"></svg><div class="tip" id="tip"></div></div><div class="chips" id="chips"></div><div class="pickrow"><label for="ilsel">İl seç</label><select id="ilsel"><option value="">Bir il seçin…</option></select></div></div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+<p class="fine">Not: İl sınırları OpenStreetMap katkıcılarından (ODbL lisansı) alınmış, sadeleştirilmiştir. Bölge bilgileri genel ve gösterge niteliğindedir; çubuklar bölgedeki yaklaşık önem düzeyini yansıtır. İl bazındaki öne çıkan ürünler TÜİK ve TAGEM verileriyle doğrulanana kadar taslaktır. İlçe düzeyi sonraki aşamada eklenecektir.</p>
+</section>
+
+<section class="contact" id="iletisim">
+<div class="cw">
+<div>
+<h2>İletişim</h2>
+<p class="lead">Hasat 2026 öncesinde soru, öneri ve iş birliği taleplerinizi bize yazın.</p>
+<ul class="cd" id="cdet"></ul>
+</div>
+<form class="cf" id="cf" novalidate>
+<div class="r2"><div><label for="c-ad">Ad soyad</label><input id="c-ad" name="ad" autocomplete="name" required></div>
+<div><label for="c-mail">E-posta</label><input id="c-mail" name="mail" type="email" autocomplete="email" required></div></div>
+<div><label for="c-konu">Konu</label><select id="c-konu" name="konu"><option>Genel soru</option><option>İş birliği</option><option>Hasat 2026</option><option>Geri bildirim</option></select></div>
+<div><label for="c-msg">Mesajınız</label><textarea id="c-msg" name="msg" required></textarea></div>
+<button type="submit">Mesajı gönder</button>
+<p class="cs" id="cs" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+</main>
+
+<main id="page-view" class="page" hidden></main>
+<footer>
+<div class="fw">
+<div class="ft"><div class="fb">Farm</div><p>Farm Technology And Finance. Tarım, teknoloji ve finans bir arada.</p></div>
+<div class="fc"><b>Sayfalar</b><a href="#home">Ana Sayfa</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></div>
+<div class="fc"><b>Blog</b><a href="#destekler">Aday Çiftçilere Devleti'miz Tarafından Verilen Destekler</a><a href="#ihracat">En Çok İhracatını Yaptığımız Ürünler</a><a href="#gozetim">Devlet Gözetiminde Yetiştirilen Bitkiler</a><a href="#dekar">Dekar Başına Devlet Destekleri (2021–2026)</a></div>
+</div>
+<div class="fbot"><span>© 2026 Farm Technology And Finance. Tüm hakları saklıdır.</span><span>Sürüm 1.0.1</span></div>
+</footer>
+
+<script src="./JavaScript/script.js"></script>
+</body>
+</html>
