@@ -224,7 +224,7 @@ body.loading .hero *{animation-play-state:paused!important}
 .app-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .app-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
 .app-panel.open{grid-template-rows:1fr}
-.app-in{overflow:hidden;min-height:0;width:min(420px,86vw);opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.app-in{overflow:hidden;min-height:0;width:min(560px,90vw);opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
 .app-panel.open .app-in{opacity:1;transform:none}
 .app-in>*:first-child{margin-top:14px}
 .app-in{background:rgba(255,255,255,.07);border:1px solid transparent;border-radius:16px;padding:0 22px;box-sizing:border-box}
@@ -232,7 +232,13 @@ body.loading .hero *{animation-play-state:paused!important}
 .app-badge{display:inline-flex;align-items:center;gap:8px;font:700 13px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .app-badge i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
-.app-in p{margin:10px 0 16px;font-size:15px;color:#d6e0d6}
+.app-t{margin:10px 0 0;font:600 clamp(19px,2.6vw,23px)/1.25 Fraunces,Georgia,serif;color:#f4f1e4}
+.app-in p{margin:8px 0 14px;font-size:14.5px;line-height:1.6;color:#d6e0d6}
+.app-f{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.app-f li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.45;color:#b8c9bb}
+.app-f b{display:block;font:700 13.5px Manrope,sans-serif;color:#f4f1e4;margin-bottom:2px}
+.app-in p.app-n{font-size:12.5px;color:#9fb0a4;margin:0 0 14px}
+@media(max-width:480px){.app-f{grid-template-columns:1fr}}
 .stores{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .stores span{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);font:600 13px Manrope,sans-serif;color:#b8c9bb;opacity:.75}
 .stores svg{width:16px;height:16px}
