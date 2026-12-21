@@ -196,4 +196,46 @@ nav a,nav button.dd{min-height:44px;display:flex;align-items:center}
  .fw>.fc:nth-child(3){grid-column:2;grid-row:1/3}
  .fbot{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding-top:14px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
 }
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}.hero .field{animation:none}}
+/* preloader */
+#loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 100%,var(--hero2),var(--hero1) 70%);color:#f4f1e4;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+body.loading{overflow:hidden}
+body.loading .hero *{animation-play-state:paused!important}
+.ld-in{text-align:center;padding:24px;width:min(600px,92vw);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+#loader.done .ld-in{transform:translateY(-18px) scale(.97)}
+.ld-logo{width:58px;height:58px;margin:0 auto 18px;display:block}
+.ld-stem{stroke-dasharray:18;stroke-dashoffset:18;animation:ldstem .9s .1s ease-out forwards}
+.ld-leaf{transform-origin:16px 29px;transform:scale(.2);opacity:0;animation:ldleaf .9s .55s cubic-bezier(.2,.8,.2,1.2) forwards}
+@keyframes ldstem{to{stroke-dashoffset:0}}
+@keyframes ldleaf{to{transform:none;opacity:1}}
+.ld-name{font:600 clamp(19px,4.6vw,26px) Fraunces,Georgia,serif;letter-spacing:.06em;opacity:0;animation:fade .8s .3s forwards}
+.ld-num{margin-top:22px;font:600 clamp(46px,11vw,68px)/1 Fraunces,Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.ld-bar{margin:18px auto 0;height:3px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.ld-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#5fae7a,var(--gold));border-radius:9px;box-shadow:0 0 12px rgba(201,154,46,.7)}
+.ld-sub{margin-top:14px;font:600 12px Manrope,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#b8c9bb}
+/* hero: mobile app dropdown */
+.ctas{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:40px}
+.ctas .down{margin-top:0}
+.app{display:flex;flex-direction:column;align-items:center;opacity:0;animation:fade 1s 4.6s forwards}
+.app-btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;background:var(--gold);color:#14281c;border:0;border-radius:99px;padding:11px 22px;font:700 15px Manrope,sans-serif;cursor:pointer;transition:filter .2s}
+.app-btn:hover{filter:brightness(1.08)}
+.app-btn svg{width:18px;height:18px}
+.app-btn .chev{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.app-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.app-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.app-panel.open{grid-template-rows:1fr}
+.app-in{overflow:hidden;min-height:0;width:min(420px,86vw);opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.app-panel.open .app-in{opacity:1;transform:none}
+.app-in>*:first-child{margin-top:14px}
+.app-in{background:rgba(255,255,255,.07);border:1px solid transparent;border-radius:16px;padding:0 22px;box-sizing:border-box}
+.app-panel.open .app-in{padding:4px 22px 20px;border-color:rgba(255,255,255,.16)}
+.app-badge{display:inline-flex;align-items:center;gap:8px;font:700 13px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.app-badge i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
+.app-in p{margin:10px 0 16px;font-size:15px;color:#d6e0d6}
+.stores{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.stores span{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);font:600 13px Manrope,sans-serif;color:#b8c9bb;opacity:.75}
+.stores svg{width:16px;height:16px}
+@media(max-width:480px){.ctas{margin-top:30px}}
+@media(max-height:520px) and (orientation:landscape){.ctas{margin-top:16px;gap:10px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}.hero .field{animation:none}.app-panel,.app-in,.app-btn .chev,#loader,.ld-in{transition:none}}

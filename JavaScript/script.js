@@ -1,4 +1,24 @@
 const $=s=>document.querySelector(s);
+/* Preloader: 0 → 100 */
+(()=>{
+ const L=$('#loader'),pct=$('#ld-pct'),fill=$('#ld-fill');if(!L)return;
+ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const DUR=rm?500:2200,t0=performance.now();
+ let loaded=document.readyState==='complete',shown=0;
+ addEventListener('load',()=>{loaded=true});
+ setTimeout(()=>{loaded=true},8000);
+ const ease=t=>1-Math.pow(1-t,3);
+ (function tick(now){
+  const target=Math.min(100,ease(Math.min(1,(now-t0)/DUR))*100);
+  const cap=loaded?100:92;
+  shown=Math.max(shown,Math.min(target,cap));
+  if(!loaded&&target>=cap)shown=Math.min(cap+((now-t0-DUR)/4000)*6,98);
+  const v=Math.floor(shown);
+  pct.textContent=v;fill.style.width=shown+'%';L.setAttribute('aria-valuenow',v);
+  if(v>=100){setTimeout(()=>{L.classList.add('done');document.body.classList.remove('loading');setTimeout(()=>L.remove(),800)},rm?0:280);return}
+  requestAnimationFrame(tick);
+ })(t0);
+})();
 /* Quote animation */
 $('#quote').innerHTML='Köylü milletin efendisidir.'.split(' ').map((w,i)=>`<span style="--i:${i}" aria-hidden="true">${w}</span>`).join(' ');
 
@@ -181,9 +201,34 @@ PAGES.hakkimizda=["Hakkımızda",`<p>Farm Technology And Finance, tarımı tekno
 <li><a href="#dekar">Dekar başına devlet destekleri</a><span>2021–2026 arası ürün bazında tutarlar</span></li>
 <li><a href="#gozetim">Devlet gözetiminde yetiştirilen bitkiler</a><span>İzne, ruhsata ve sözleşmeye bağlı ürünler</span></li>
 <li><a href="#ihracat">En çok ihracatını yaptığımız ürünler</a><span>Ürünler, pazarlar ve üretim bölgeleri</span></li>
+<li><a href="#sigorta">Tarım sigortası rehberi</a><span>TARSİM, prim desteği ve hasar süreci</span></li>
 </ul>
 <h2>Hasat 2026</h2>
 <p>İstanbul Teknokent ekibi olarak Hasat 2026’ya katılmayı planlıyoruz. Platformumuzu üreticilerle, kurumlarla ve girişimcilerle buluşturmak, geri bildirimleriyle geliştirmek istiyoruz. Bize <a href="#iletisim" style="text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)">iletişim</a> bölümünden ulaşabilirsiniz.</p>`];
+
+PAGES.sigorta=["Tarım Sigortası (TARSİM) Rehberi",`<p>Dolu, don, sel ya da bir salgın, bir sezonluk emeği tek günde yok edebilir. Tarım sigortası bu riskleri üretici yerine paylaşan bir sistemdir. Türkiye’de devlet destekli tarım sigortaları, 2005’te çıkan 5363 sayılı Tarım Sigortaları Kanunu ile kurulan <b>TARSİM</b> (Tarım Sigortaları Havuzu) üzerinden yürür. Bu yazıda sistemin nasıl çalıştığını, neleri kapsadığını ve nasıl poliçe yaptırabileceğinizi sade bir dille anlatıyoruz.</p>
+<div class="stats"><div class="stat"><b>2006</b><span>TARSİM’in poliçe düzenlemeye başladığı yıl</span></div><div class="stat"><b>%50</b><span>Çoğu üründe primin devlet tarafından karşılanan payı; oran ürün ve riske göre değişebilir</span></div><div class="stat"><b>ÇKS / TÜRKVET</b><span>Prim desteğinden yararlanmak için gereken kayıt</span></div></div>
+<h2>Sistem nasıl işliyor?</h2>
+<ol class="steps"><li><b>Havuz modeli:</b> Poliçeyi yetkili sigorta şirketleri ve acenteler satar; riski ise bu şirketlerin ortak olduğu TARSİM havuzu üstlenir. Hangi şirketten alırsanız alın teminat şartları aynıdır.</li><li><b>Devlet prim desteği:</b> Tarım ve Orman Bakanlığı, her yıl yayımlanan kararla primin bir bölümünü öder. Üretici yalnızca kalan kısmı öder.</li><li><b>Kayıt şartı:</b> Bitkisel üretimde Çiftçi Kayıt Sistemi (ÇKS), hayvancılıkta TÜRKVET ya da ilgili kayıt sistemine kayıtlı olmanız gerekir. Kayıtsız üretici de sigorta yaptırabilir, ancak prim desteği alamaz.</li><li><b>Hasar ve ekspertiz:</b> Zarar oluştuğunda ihbar edilir, TARSİM eksperi yerinde tespit yapar ve tazminat hesaplanır.</li></ol>
+<h2>Sigorta türleri</h2><div class="cards">
+${card('Bitkisel ürün sigortası','Tarladaki ürünü dolu, fırtına, hortum, yangın, deprem, heyelan, sel ve su baskını gibi risklere karşı korur. Meyve bahçelerinde don riski de teminata eklenebilir.','Yaygın ürünler: buğday, arpa, mısır, pamuk, ayçiçeği, sebze ve meyveler. Don teminatı bazı ürün ve bölgelerde sınırlıdır.')}
+${card('Sera sigortası','Sera yapısını, örtüsünü ve içindeki ürünü fırtına, kar ağırlığı, dolu, sel ve yangın gibi risklere karşı güvenceye alır.','Antalya ve Mersin gibi seracılık bölgelerinde en çok tercih edilen ürünlerden biridir.')}
+${card('Büyükbaş ve küçükbaş hayvan hayat sigortası','Hastalık, kaza, doğum sırasında ölüm ve zorunlu kesim gibi durumlarda hayvanın değerini karşılar.','Hayvanların kulak küpesiyle kayıtlı olması ve sağlık şartlarını sağlaması gerekir.')}
+${card('Kümes hayvanları sigortası','Ticari kanatlı işletmelerinde hastalık, yangın, ısı değişimi ve kümes hasarı nedeniyle oluşan kayıpları kapsar.','Kapasite ve barınak koşulları poliçe şartlarını etkiler.')}
+${card('Arıcılık (kovan) sigortası','Kovanları ve kovan içindeki arı kolonilerini yangın, sel, fırtına ve hırsızlık gibi risklere karşı korur.','Gezginci arıcılıkta konum değişikliklerinin bildirilmesi önemlidir.')}
+${card('Su ürünleri sigortası','Kafes ve havuz yetiştiriciliğinde balıkların hastalık, fırtına ve çevresel risklerle kaybını teminat altına alır.','Ege ve Karadeniz’deki levrek, çipura ve alabalık işletmeleri için uygundur.')}
+${card('Kuraklık verim sigortası','Hububatta ilçe bazlı verim düşüşünü esas alır: ilçenin ortalama verimi kuraklık nedeniyle belirlenen seviyenin altına düşerse tazminat ödenir.','Tarla tarla ekspertiz yerine ilçe verisi kullanılır; kapsamdaki ürün ve ilçeler her yıl duyurulur.')}
+</div>
+<h2>Adım adım poliçe yaptırmak</h2>
+<ol class="steps"><li>ÇKS veya TÜRKVET kaydınızın güncel olduğundan emin olun; ekili alan ve ürün bilgileriniz doğru girilmiş olmalı.</li><li>Yetkili bir sigorta acentesine ya da Tarım Kredi Kooperatifi / Ziraat Bankası şubesine başvurun.</li><li>Ürününüzü, ekim alanınızı ve beklenen verimi bildirin. Sigorta bedeli bu bilgilere göre hesaplanır.</li><li>Poliçeyi riskin oluşabileceği dönemden <b>önce</b> yaptırın. Örneğin dolu veya don sezonu başladıktan sonra yapılan poliçelerde bekleme süreleri uygulanabilir.</li><li>Primin size düşen kısmını peşin ya da taksitle ödeyin; ödeme planı poliçede yazar.</li></ol>
+<h2>Hasar olursa ne yapmalı?</h2>
+<ol class="steps"><li>Hasarı gecikmeden, poliçede belirtilen süre içinde acentenize ya da TARSİM’e bildirin.</li><li>Ekspertiz yapılana kadar ürünü hasat etmeyin ve hasarlı alanı bozmayın; aksi halde tespit zorlaşır.</li><li>Fotoğraf ve video çekin, tarih ve konum bilgisini saklayın.</li><li>Eksper raporu size iletilir; itiraz hakkınız vardır.</li></ol>
+<h2>Sık yapılan hatalar</h2><div class="cards">
+${card('Sigortayı geç yaptırmak','Risk sezonu başladıktan sonra yapılan poliçeler bekleme süresi nedeniyle ilk hasarı karşılamayabilir.','')}
+${card('Alanı eksik bildirmek','Bildirilen alan gerçeğinden azsa tazminat da orantılı olarak düşer.','')}
+${card('Kaydı güncellememek','ÇKS bilgileri ile poliçe bilgileri uyuşmazsa prim desteği kaybedilebilir.','')}
+</div>
+<p class="src">Kaynaklar: ${L('https://www.tarsim.gov.tr','TARSİM resmi sitesi')} · 5363 sayılı Tarım Sigortaları Kanunu · Tarım ve Orman Bakanlığı’nın yıllık Devlet Destekli Tarım Sigortaları kararları. Prim desteği oranları, kapsamdaki ürünler ve bekleme süreleri her yıl yeniden belirlenir; bu sayfa genel bilgilendirme amaçlıdır ve poliçe şartlarının yerine geçmez. Kesin bilgi için TARSİM ve acentenize başvurun.</p>`];
 delete PAGES.iletisim;
 const CONTACT={email:'',phone:'',address:'İstanbul Teknokent'};
 $('#cdet').innerHTML=[['Konum',CONTACT.address],['E-posta',CONTACT.email&&`<a href="mailto:${CONTACT.email}">${CONTACT.email}</a>`],['Telefon',CONTACT.phone&&`<a href="tel:${CONTACT.phone.replace(/\s/g,'')}">${CONTACT.phone}</a>`],['Etkinlik','Hasat 2026']].filter(x=>x[1]).map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('');
@@ -199,7 +244,7 @@ $('#cf').addEventListener('submit',e=>{
 function route(){
  const h=location.hash.slice(1)||'home',pg=PAGES[h];
  $('#home-view').hidden=!!pg;$('#page-view').hidden=!pg;
- if(pg){$('#page-view').classList.toggle('wide',['hakkimizda','destekler','ihracat','gozetim','dekar'].includes(h));$('#page-view').innerHTML=`<h1>${pg[0]}</h1>${pg[1].startsWith('<')?pg[1]:'<p>'+pg[1]+'</p>'}${['hakkimizda','destekler','ihracat','gozetim','dekar'].includes(h)?'':'<div class="soon"><b>İçerik hazırlanıyor.</b><br>Bu sayfa bir sonraki aşamada tamamlanacak.</div>'}`;scrollTo(0,0)}
+ if(pg){$('#page-view').classList.toggle('wide',['hakkimizda','destekler','ihracat','gozetim','dekar','sigorta'].includes(h));$('#page-view').innerHTML=`<h1>${pg[0]}</h1>${pg[1].startsWith('<')?pg[1]:'<p>'+pg[1]+'</p>'}${['hakkimizda','destekler','ihracat','gozetim','dekar','sigorta'].includes(h)?'':'<div class="soon"><b>İçerik hazırlanıyor.</b><br>Bu sayfa bir sonraki aşamada tamamlanacak.</div>'}`;scrollTo(0,0)}
  else if(h==='harita'||h==='iletisim'){setTimeout(()=>$('#'+h).scrollIntoView(),30)}
  document.querySelectorAll('nav a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===(pg?h:'home')&&!a.closest('.menu')));
  $('#nav').classList.remove('show');
@@ -213,4 +258,13 @@ $('#burger').onclick=()=>$('#nav').classList.toggle('show');
  dd.addEventListener('click',e=>{e.stopPropagation();set(!has.classList.contains('open'))});
  document.addEventListener('click',e=>{if(!e.target.closest('.has'))set(false);else if(e.target.closest('.menu a')){set(false);$('#nav').classList.remove('show')}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);$('#nav').classList.remove('show')}});
+})();
+
+/* Banner: mobil uygulama açılır paneli */
+(()=>{
+ const b=$('#app-btn'),p=$('#app-panel');if(!b)return;
+ const set=o=>{p.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))};
+ b.addEventListener('click',e=>{e.stopPropagation();set(!p.classList.contains('open'))});
+ document.addEventListener('click',e=>{if(!e.target.closest('.app'))set(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 })();
